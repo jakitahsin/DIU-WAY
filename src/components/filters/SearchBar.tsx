@@ -13,12 +13,12 @@ type Props = {
   className?: string;
 };
 
-/** Name search with keyboard-friendly autocomplete (matches first, last or partial names). */
+/** Name search with keyboard-friendly autocomplete (matches first, last, or partial names). */
 export function SearchBar({
   value,
   onChange,
   suggestions = [],
-  placeholder = "Search by name",
+  placeholder = "Search by name…",
   label = "Search by name",
   className,
 }: Props) {
@@ -51,7 +51,7 @@ export function SearchBar({
       <label htmlFor={id} className="sr-only">
         {label}
       </label>
-      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" strokeWidth={1.5} aria-hidden />
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
       <input
         id={id}
         type="search"
@@ -85,23 +85,23 @@ export function SearchBar({
             setOpen(false);
           }
         }}
-        className="h-10 w-full rounded-[10px] border border-line-strong bg-surface pl-9 pr-9 text-sm text-ink outline-none transition-colors duration-150 placeholder:text-muted focus:border-brand [&::-webkit-search-cancel-button]:hidden"
+        className="h-12 w-full rounded-2xl border border-line bg-surface pl-12 pr-11 text-sm font-medium text-ink shadow-card outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange("")}
-          className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+          className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
           aria-label="Clear name search"
         >
-          <X className="size-4" strokeWidth={1.5} />
+          <X className="size-4" />
         </button>
       )}
       {showList && (
         <ul
           id={`${id}-list`}
           role="listbox"
-          className="absolute inset-x-0 top-12 z-30 rounded-xl border border-line bg-surface p-1 shadow-float animate-pop"
+          className="absolute inset-x-0 top-14 z-30 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-lift animate-rise"
         >
           {matches.map((name, i) => (
             <li
@@ -114,8 +114,8 @@ export function SearchBar({
                 choose(name);
               }}
               className={cn(
-                "flex h-9 cursor-pointer items-center rounded-lg px-3 text-sm",
-                i === active ? "bg-surface-2 text-ink" : "text-ink-soft hover:bg-surface-2",
+                "cursor-pointer rounded-xl px-3 py-2 text-sm font-medium",
+                i === active ? "bg-brand-soft text-brand-strong" : "text-ink hover:bg-surface-2",
               )}
             >
               {name}

@@ -28,11 +28,11 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="grid size-9 place-items-center rounded-lg text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-ink"
+      className="grid size-10 place-items-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
     >
-      {dark ? <Sun className="size-[18px]" strokeWidth={1.5} /> : <Moon className="size-[18px]" strokeWidth={1.5} />}
+      {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
     </button>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -9,8 +9,11 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: { default: "DIU WAY — Together on the Way.", template: "%s · DIU WAY" },
@@ -21,8 +24,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F7F4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D1823" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F9F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1624" },
   ],
 };
 
@@ -30,11 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const configured = Boolean(getSupabaseEnv());
 
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${bricolage.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${jakarta.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -44,7 +43,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {configured ? children : <SetupNotice />}
         </main>
         <Footer />
-        <Toaster position="top-center" closeButton toastOptions={{ className: "!rounded-xl !font-sans" }} />
+        <Toaster
+          position="top-center"
+          richColors
+          closeButton
+          toastOptions={{ className: "!rounded-2xl !font-sans" }}
+        />
       </body>
     </html>
   );

@@ -65,29 +65,29 @@ export function CrewBrowser({
     return (
       <EmptyState
         icon={UserPlus}
-        title="Nobody has joined yet"
-        description="Add your week first, then share the link with your friends"
-        action={<ButtonLink href="/my-schedule">Add My Schedule</ButtonLink>}
+        title="The crew is empty — for now"
+        description="Be the first to add your weekly schedule and invite your friends to join."
+        action={<ButtonLink href="/my-schedule">Add my schedule</ButtonLink>}
       />
     );
   }
 
   return (
     <>
-      <div className="mb-6 rounded-2xl border border-line bg-surface p-4">
-        <div className="grid gap-2 md:grid-cols-[1.5fr_1fr_auto]">
+      <div className="mb-6 rounded-[2rem] border border-line bg-surface p-4 shadow-card sm:p-5">
+        <div className="grid gap-3 md:grid-cols-[1.5fr_1fr_auto]">
           <SearchBar value={q} onChange={setQ} suggestions={friends.map((f) => f.full_name)} />
           <DepartmentFilter departments={usedDepartments} value={dept} onChange={setDept} />
           <div className="relative">
             <label htmlFor="crew-sort" className="sr-only">
               Sort
             </label>
-            <ArrowDownAZ className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" strokeWidth={1.5} aria-hidden />
+            <ArrowDownAZ className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
             <select
               id="crew-sort"
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
-              className="h-10 w-full appearance-none rounded-[10px] border border-line-strong bg-surface pl-9 pr-9 text-sm text-ink outline-none transition-colors focus:border-brand md:w-48"
+              className="h-12 w-full appearance-none rounded-2xl border border-line bg-surface pl-12 pr-10 text-sm font-medium text-ink shadow-card outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 md:w-52"
             >
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -95,7 +95,7 @@ export function CrewBrowser({
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" strokeWidth={1.5} aria-hidden />
+            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
           </div>
         </div>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -110,24 +110,24 @@ export function CrewBrowser({
                 setDept("");
                 setDays([]);
               }}
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-line-strong px-3 text-sm text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink-soft hover:bg-surface-2 hover:text-ink"
             >
-              <RotateCcw className="size-4" strokeWidth={1.5} aria-hidden /> Clear
+              <RotateCcw className="size-4" aria-hidden /> Clear
             </button>
           ) : null}
         </div>
       </div>
 
       <p className="mb-4 text-sm text-muted" aria-live="polite">
-        Showing <span className="time text-ink">{visible.length}</span> of <span className="time">{friends.length}</span>
+        Showing <strong className="text-ink">{visible.length}</strong> of {friends.length}
       </p>
 
       {visible.length === 0 ? (
-        <EmptyState title="No one matches" description="Try another name, department or day" />
+        <EmptyState title="No one matches" description="Try a different name, department or day." />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((f) => (
-            <FriendCard key={f.id} friend={f} today={today} isMe={f.id === meId} />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((f, i) => (
+            <FriendCard key={f.id} friend={f} today={today} index={i} isMe={f.id === meId} />
           ))}
         </div>
       )}

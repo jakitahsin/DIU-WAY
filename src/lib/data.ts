@@ -82,36 +82,6 @@ export async function getCommuteStats(day: Day | null): Promise<CommuteStats | n
   };
 }
 
-export type SlotCount = { kind: "going" | "returning"; time: string; count: number; names?: string[] };
-
-/** Riders per bus slot for a day — counts only, so visitors can see it too. */
-export async function getDaySlotCounts(day: Day): Promise<SlotCount[] | null> {
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("get_day_board", { p_day: day });
-  if (error || !Array.isArray(data)) return null;
-  return (data as Raw[]).map((r) => ({
-    kind: r.kind === "returning" ? "returning" : "going",
-    time: String(r.slot),
-    count: Number(r.riders ?? 0),
-  }));
-}
-
-/** Same as getDaySlotCounts but with names, for signed-in members. */
-export function slotCountsFromRiders(riders: DayRider[]): SlotCount[] {
-  const map = new Map<string, SlotCount>();
-  for (const r of riders) {
-    for (const [kind, time] of [["going", r.going_time], ["returning", r.returning_time]] as const) {
-      if (!time) continue;
-      const key = `${kind}-${time}`;
-      const slot = map.get(key) ?? { kind, time, count: 0, names: [] };
-      slot.count += 1;
-      slot.names!.push(r.full_name);
-      map.set(key, slot);
-    }
-  }
-  return [...map.values()];
-}
-
 export async function getAllFriends(): Promise<Friend[]> {
   const supabase = await createClient();
   const { data, error } = await supabase

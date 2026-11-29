@@ -1,13 +1,13 @@
 "use client";
 
-import { Check, Plus } from "lucide-react";
+import { Check, GraduationCap, Plus, Sparkles, UserRound } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import type { Department } from "@/lib/types";
 import { OTHER_DEPARTMENT, type ScheduleFormValues } from "@/lib/validation";
 import { cn } from "@/lib/cn";
 
-/** Mirrors the SQL normalize_department() so duplicates are caught early. */
+/** Mirrors the SQL normalize_department() so we can spot duplicates early. */
 function normalize(name: string) {
   return name
     .toLowerCase()
@@ -16,9 +16,6 @@ function normalize(name: string) {
     .replace(/\s+/g, " ")
     .trim();
 }
-
-const inputBase =
-  "h-11 w-full rounded-[10px] border bg-surface px-3 text-[15px] text-ink outline-none transition-colors duration-150 placeholder:text-muted";
 
 export function ProfileForm({ departments }: { departments: Department[] }) {
   const {
@@ -33,7 +30,7 @@ export function ProfileForm({ departments }: { departments: Department[] }) {
 
   const preset = departments.filter((d) => !d.is_custom);
   const selectedCustom = departments.find((d) => d.is_custom && d.id === departmentId);
-  const options = selectedCustom ? [...preset, selectedCustom] : preset;
+  const chips = selectedCustom ? [...preset, selectedCustom] : preset;
   const isOther = departmentId === OTHER_DEPARTMENT;
 
   const suggestions = useMemo(() => {
@@ -56,40 +53,50 @@ export function ProfileForm({ departments }: { departments: Department[] }) {
     if (id !== OTHER_DEPARTMENT) setValue("custom_department", "", { shouldDirty: true });
   }
 
-  const customField = register("custom_department");
-
   return (
-    <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-labelledby="profile-title">
-      <h2 id="profile-title" className="font-medium text-ink">
-        About you
-      </h2>
-      <p className="mt-0.5 text-sm text-ink-soft">How your name shows on the board</p>
-
-      <div className="mt-6 space-y-6">
+    <section className="rounded-[2rem] border border-line bg-surface p-5 shadow-card sm:p-7" aria-labelledby="profile-title">
+      <header className="mb-6 flex items-center gap-3">
+        <span className="grid size-11 place-items-center rounded-2xl bg-navy text-lime dark:bg-lime dark:text-navy">
+          <UserRound className="size-5" aria-hidden />
+        </span>
         <div>
-          <label htmlFor="full_name" className="mb-1.5 block text-sm text-ink-soft">
+          <h2 id="profile-title" className="font-display text-xl font-bold sm:text-2xl">
+            About you
+          </h2>
+          <p className="text-sm text-muted">How your friends will see you on the board.</p>
+        </div>
+      </header>
+
+      <div className="space-y-6">
+        <div>
+          <label htmlFor="full_name" className="mb-2 block text-sm font-semibold text-ink">
             Full name
           </label>
           <input
             id="full_name"
             autoComplete="name"
-            placeholder="Jaki Tahsin"
+            placeholder="e.g. Jaki Tahsin"
             aria-invalid={Boolean(errors.full_name)}
             aria-describedby={errors.full_name ? "full_name-error" : undefined}
             {...register("full_name")}
-            className={cn(inputBase, errors.full_name ? "border-danger" : "border-line-strong focus:border-brand")}
+            className={cn(
+              "h-12 w-full rounded-2xl border bg-surface px-4 text-base font-medium text-ink outline-none transition placeholder:text-muted focus:ring-4",
+              errors.full_name
+                ? "border-[#d9534f] focus:ring-[#d9534f]/15"
+                : "border-line focus:border-brand focus:ring-brand/15",
+            )}
           />
           {errors.full_name && (
-            <p id="full_name-error" className="mt-1.5 text-sm text-danger">
+            <p id="full_name-error" className="mt-1.5 text-sm font-medium text-[#c0392b]">
               {errors.full_name.message}
             </p>
           )}
         </div>
 
         <fieldset>
-          <legend className="mb-1.5 text-sm text-ink-soft">Department</legend>
-          <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Department">
-            {options.map((d) => {
+          <legend className="mb-2 text-sm font-semibold text-ink">Department</legend>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Department">
+            {chips.map((d) => {
               const on = departmentId === d.id;
               return (
                 <button
@@ -100,13 +107,13 @@ export function ProfileForm({ departments }: { departments: Department[] }) {
                   onClick={() => pick(d.id)}
                   title={d.long_name ?? d.name}
                   className={cn(
-                    "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm transition-colors duration-150",
+                    "inline-flex h-11 items-center gap-2 rounded-2xl border px-4 text-sm font-semibold transition-all duration-200 active:scale-95",
                     on
-                      ? "border-ink bg-ink font-medium text-bg"
-                      : "border-line-strong bg-surface text-ink-soft hover:text-ink",
+                      ? "border-brand bg-brand text-white shadow-card dark:text-[#06240f]"
+                      : "border-line bg-surface text-ink-soft hover:border-brand/40 hover:text-ink",
                   )}
                 >
-                  {on && <Check className="size-4" strokeWidth={1.5} aria-hidden />}
+                  {on ? <Check className="size-4" aria-hidden /> : <GraduationCap className="size-4 opacity-60" aria-hidden />}
                   {d.name}
                 </button>
               );
@@ -117,61 +124,74 @@ export function ProfileForm({ departments }: { departments: Department[] }) {
               aria-checked={isOther}
               onClick={() => pick(OTHER_DEPARTMENT)}
               className={cn(
-                "inline-flex h-9 items-center gap-1.5 rounded-lg border border-dashed px-3 text-sm transition-colors duration-150",
-                isOther ? "border-ink text-ink" : "border-line-strong text-ink-soft hover:text-ink",
+                "inline-flex h-11 items-center gap-2 rounded-2xl border border-dashed px-4 text-sm font-semibold transition-all duration-200 active:scale-95",
+                isOther
+                  ? "border-brand bg-brand-soft text-brand-strong"
+                  : "border-line text-ink-soft hover:border-brand/40 hover:text-ink",
               )}
             >
-              <Plus className="size-4" strokeWidth={1.5} aria-hidden /> Other department
+              <Plus className="size-4" aria-hidden /> Other department
             </button>
           </div>
-          {errors.department_id && <p className="mt-1.5 text-sm text-danger">{errors.department_id.message}</p>}
+          {errors.department_id && (
+            <p className="mt-1.5 text-sm font-medium text-[#c0392b]">{errors.department_id.message}</p>
+          )}
 
           {isOther && (
-            <div className="mt-4">
-              <label htmlFor="custom_department" className="mb-1.5 block text-sm text-ink-soft">
-                Department name
+            <div className="relative mt-4 animate-rise">
+              <label htmlFor="custom_department" className="mb-2 block text-sm font-medium text-ink-soft">
+                Type your department — we&apos;ll match it to one friends already use
               </label>
               <input
                 id="custom_department"
-                placeholder="Civil Engineering, EEE, BBA"
+                placeholder="e.g. Civil Engineering, EEE, BBA…"
                 autoComplete="off"
                 aria-invalid={Boolean(errors.custom_department)}
-                {...customField}
+                {...register("custom_department")}
                 onFocus={() => setFocused(true)}
                 onBlur={(e) => {
-                  customField.onBlur(e);
+                  register("custom_department").onBlur(e);
                   setTimeout(() => setFocused(false), 150);
                 }}
-                className={cn(inputBase, errors.custom_department ? "border-danger" : "border-line-strong focus:border-brand")}
+                className={cn(
+                  "h-12 w-full rounded-2xl border bg-surface px-4 text-base font-medium text-ink outline-none transition placeholder:text-muted focus:ring-4",
+                  errors.custom_department
+                    ? "border-[#d9534f] focus:ring-[#d9534f]/15"
+                    : "border-line focus:border-brand focus:ring-brand/15",
+                )}
               />
               {errors.custom_department && (
-                <p className="mt-1.5 text-sm text-danger">{errors.custom_department.message}</p>
+                <p className="mt-1.5 text-sm font-medium text-[#c0392b]">{errors.custom_department.message}</p>
               )}
 
               {exact ? (
-                <p className="mt-2 text-sm text-ink-soft">
-                  {exact.name} is already on the list ·{" "}
-                  <button type="button" onClick={() => pick(exact.id)} className="font-medium text-brand hover:text-brand-strong">
-                    Use it
-                  </button>
-                </p>
+                <button
+                  type="button"
+                  onClick={() => pick(exact.id)}
+                  className="mt-3 inline-flex items-center gap-2 rounded-full bg-lime-soft px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-lime"
+                >
+                  <Sparkles className="size-4 text-brand" aria-hidden /> “{exact.name}” already exists — tap to use it
+                </button>
               ) : custom && custom.trim().length >= 2 ? (
-                <p className="mt-2 text-sm text-muted">
-                  {custom.trim().replace(/\s+/g, " ")} will be added to the list for everyone
+                <p className="mt-3 text-sm text-muted">
+                  New department <strong className="text-ink">“{custom.trim().replace(/\s+/g, " ")}”</strong> will be
+                  added for everyone to pick.
                 </p>
               ) : null}
 
               {focused && suggestions.length > 0 && !exact && (
                 <div className="mt-3">
-                  <p className="mb-1.5 text-[13px] text-muted">{custom ? "Similar departments" : "Added by friends"}</p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-widest text-muted">
+                    {custom ? "Did you mean" : "Added by friends"}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
                     {suggestions.map((d) => (
                       <button
                         key={d.id}
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => pick(d.id)}
-                        className="h-8 rounded-lg border border-line-strong px-2.5 text-sm text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
+                        className="rounded-full border border-line bg-surface-2 px-3 py-1.5 text-sm font-medium text-ink hover:border-brand/40 hover:bg-brand-soft"
                       >
                         {d.name}
                       </button>

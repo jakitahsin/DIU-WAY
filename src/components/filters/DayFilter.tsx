@@ -3,7 +3,7 @@
 import { DAYS, DAY_LABEL, DAY_SHORT, type Day } from "@/lib/constants";
 import { cn } from "@/lib/cn";
 
-/** Multi-select day buttons (Saturday to Thursday). */
+/** Multi-select day chips (Saturday–Thursday). */
 export function DayFilter({
   value,
   onChange,
@@ -19,8 +19,8 @@ export function DayFilter({
 
   return (
     <fieldset>
-      <legend className="mb-2 text-[13px] text-ink-soft">Day</legend>
-      <div className="grid grid-cols-6 gap-1">
+      <legend className="mb-2 text-xs font-bold uppercase tracking-widest text-muted">Day</legend>
+      <div className="grid grid-cols-6 gap-1.5">
         {DAYS.map((d) => {
           const on = value.includes(d);
           return (
@@ -28,18 +28,18 @@ export function DayFilter({
               key={d}
               type="button"
               aria-pressed={on}
-              aria-label={`${DAY_LABEL[d]}${d === today ? " (today)" : ""}`}
+              aria-label={DAY_LABEL[d]}
               onClick={() => toggle(d)}
               className={cn(
-                "relative h-9 rounded-lg border text-[13px] transition-colors duration-150",
+                "relative h-11 rounded-xl border text-sm font-bold transition-all duration-200 active:scale-95",
                 on
-                  ? "border-ink bg-ink font-medium text-bg"
-                  : "border-line-strong bg-surface text-ink-soft hover:text-ink",
+                  ? "border-navy bg-navy text-lime shadow-card dark:border-lime dark:bg-lime dark:text-navy"
+                  : "border-line bg-surface text-ink-soft hover:border-brand/40 hover:text-ink",
               )}
             >
               {DAY_SHORT[d]}
               {d === today && (
-                <span className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-lime" aria-hidden />
+                <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-brand" aria-hidden />
               )}
             </button>
           );

@@ -1,10 +1,10 @@
 "use client";
 
+import { Home, School } from "lucide-react";
 import { GOING_TIMES, RETURNING_TIMES, formatTime } from "@/lib/constants";
 import { cn } from "@/lib/cn";
-import { RouteDot } from "../TimeBadge";
 
-/** Single-select bus times; press the active one again to clear it. */
+/** Single-select bus time chips; click the active one again to clear. */
 export function TimeFilter({
   kind,
   value,
@@ -16,14 +16,15 @@ export function TimeFilter({
 }) {
   const going = kind === "going";
   const times = going ? GOING_TIMES : RETURNING_TIMES;
+  const Icon = going ? School : Home;
 
   return (
     <fieldset>
-      <legend className="mb-2 flex items-center gap-2 text-[13px] text-ink-soft">
-        <RouteDot kind={kind} />
+      <legend className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-muted">
+        <Icon className={cn("size-3.5", going ? "text-going-dot" : "text-return-dot")} aria-hidden />
         {going ? "Going time" : "Returning time"}
       </legend>
-      <div className="flex flex-wrap gap-1">
+      <div className="flex flex-wrap gap-1.5">
         {times.map((t) => {
           const on = value === t;
           return (
@@ -33,10 +34,12 @@ export function TimeFilter({
               aria-pressed={on}
               onClick={() => onChange(on ? "" : t)}
               className={cn(
-                "time h-9 rounded-lg border px-2.5 text-[13px] transition-colors duration-150",
+                "h-10 rounded-xl border px-3 text-sm font-semibold tabular-nums transition-all duration-200 active:scale-95",
                 on
-                  ? "border-ink bg-ink text-bg"
-                  : "border-line-strong bg-surface text-ink-soft hover:text-ink",
+                  ? going
+                    ? "border-going-dot bg-going-bg text-going-fg shadow-card"
+                    : "border-return-dot bg-return-bg text-return-fg shadow-card"
+                  : "border-line bg-surface text-ink-soft hover:border-brand/40 hover:text-ink",
               )}
             >
               {formatTime(t)}
