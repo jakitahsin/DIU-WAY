@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { Eye, EyeOff, KeyRound, Mail, MailCheck, Wand2 } from "lucide-react";
+import { Eye, EyeOff, MailCheck } from "lucide-react";
 import { resendConfirmation, sendMagicLink, signInWithPassword, signUpWithPassword } from "@/app/actions/auth";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -60,14 +60,12 @@ export function LoginForm({ next }: { next?: string }) {
 
   if (sent) {
     return (
-      <div className="mt-8 rounded-3xl border border-line bg-surface p-8 text-center shadow-card animate-rise">
-        <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-lime text-navy">
-          <MailCheck className="size-7" aria-hidden />
-        </div>
-        <h2 className="mt-4 font-display text-2xl font-bold">Check your email</h2>
-        <p className="mt-2 text-muted">{sent}</p>
-        <p className="mt-1 text-sm text-muted">Sent to <strong className="text-ink">{email}</strong></p>
-        <div className="mt-6 flex flex-col items-center gap-2">
+      <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
+        <MailCheck className="size-5 text-muted" strokeWidth={1.5} aria-hidden />
+        <h2 className="mt-3 font-medium text-ink">Check your email</h2>
+        <p className="mt-1 text-sm text-ink-soft">{sent}</p>
+        <p className="mt-1 text-sm text-muted">Sent to <span className="text-ink">{email}</span></p>
+        <div className="mt-5 flex flex-wrap gap-2">
           {sentKind === "signup" && (
             <Button variant="secondary" onClick={resend} loading={resending}>
               Resend confirmation email
@@ -88,8 +86,8 @@ export function LoginForm({ next }: { next?: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 space-y-5" noValidate>
-      <div role="tablist" aria-label="Sign-in method" className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1">
+    <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
+      <div role="tablist" aria-label="Sign-in method" className="grid grid-cols-3 gap-1 rounded-[10px] bg-surface-2 p-1">
         {TABS.map((t) => (
           <button
             key={t.mode}
@@ -101,8 +99,8 @@ export function LoginForm({ next }: { next?: string }) {
               setError(null);
             }}
             className={cn(
-              "h-10 rounded-xl text-sm font-semibold transition-all",
-              mode === t.mode ? "bg-surface text-ink shadow-card" : "text-muted hover:text-ink",
+              "h-8 rounded-md text-sm transition-colors duration-150",
+              mode === t.mode ? "bg-surface font-medium text-ink shadow-sm" : "text-ink-soft hover:text-ink",
             )}
           >
             {t.label}
@@ -111,12 +109,11 @@ export function LoginForm({ next }: { next?: string }) {
       </div>
 
       <div>
-        <label htmlFor="email" className="mb-2 block text-sm font-semibold">
+        <label htmlFor="email" className="mb-1.5 block text-sm text-ink-soft">
           Email
         </label>
         <div className="relative">
-          <Mail className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
-          <input
+                    <input
             id="email"
             type="email"
             inputMode="email"
@@ -125,19 +122,18 @@ export function LoginForm({ next }: { next?: string }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@diu.edu.bd"
-            className="h-12 w-full rounded-2xl border border-line bg-surface pl-12 pr-4 text-base text-ink outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15"
+            className="h-11 w-full rounded-[10px] border border-line-strong bg-surface px-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-brand"
           />
         </div>
       </div>
 
       {mode !== "magic" && (
         <div>
-          <label htmlFor="password" className="mb-2 block text-sm font-semibold">
+          <label htmlFor="password" className="mb-1.5 block text-sm text-ink-soft">
             Password
           </label>
           <div className="relative">
-            <KeyRound className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
-            <input
+                        <input
               id="password"
               type={show ? "text" : "password"}
               autoComplete={mode === "signup" ? "new-password" : "current-password"}
@@ -145,34 +141,31 @@ export function LoginForm({ next }: { next?: string }) {
               minLength={mode === "signup" ? 8 : undefined}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={mode === "signup" ? "At least 8 characters" : "Your password"}
-              className="h-12 w-full rounded-2xl border border-line bg-surface pl-12 pr-12 text-base text-ink outline-none transition placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15"
+              placeholder={mode === "signup" ? "At least 8 characters" : ""}
+              className="h-11 w-full rounded-[10px] border border-line-strong bg-surface pl-3 pr-11 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-brand"
             />
             <button
               type="button"
               onClick={() => setShow((v) => !v)}
-              className="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
+              className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-ink"
               aria-label={show ? "Hide password" : "Show password"}
             >
-              {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              {show ? <EyeOff className="size-4" strokeWidth={1.5} /> : <Eye className="size-4" strokeWidth={1.5} />}
             </button>
           </div>
         </div>
       )}
 
       {mode === "magic" && (
-        <p className="flex items-start gap-2 rounded-2xl bg-lime-soft px-4 py-3 text-sm text-ink">
-          <Wand2 className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
-          No password needed — we&apos;ll email you a one-tap sign-in link.
-        </p>
+        <p className="text-sm text-ink-soft">No password needed. We email you a link that signs you in</p>
       )}
 
       {error && (
-        <p className="rounded-2xl bg-[#fdecea] px-4 py-3 text-sm font-medium text-[#a93226]" role="alert">
+        <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger" role="alert">
           {error}
           {needsConfirm && (
-            <button type="button" onClick={resend} disabled={resending} className="mt-2 block font-semibold underline">
-              {resending ? "Sending…" : "Resend confirmation email"}
+            <button type="button" onClick={resend} disabled={resending} className="mt-1 block font-medium underline underline-offset-2">
+              {resending ? "Sending" : "Resend confirmation email"}
             </button>
           )}
         </p>

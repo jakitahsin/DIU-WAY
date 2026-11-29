@@ -59,7 +59,7 @@ export default async function FindPage({ searchParams }: { searchParams: SP }) {
     results = await searchFriends(filters);
   } catch (e) {
     console.error("searchFriends failed", e);
-    error = "We couldn't load results from the database. Please try again in a moment.";
+    error = "Results could not load from the database. Try again in a moment";
   }
 
   const scheduleFiltered = Boolean(state.days.length || state.going || state.returning);
@@ -72,11 +72,10 @@ export default async function FindPage({ searchParams }: { searchParams: SP }) {
     .join(" · ");
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
       <PageHeader
-        eyebrow="Search the crew"
         title="Find Friends"
-        description="Mix and match filters — day, department, bus times or name — to see exactly who's riding with you."
+        description="Combine day, department, bus time and name to see who rides with you"
       />
 
       <FindExplorer
@@ -89,9 +88,9 @@ export default async function FindPage({ searchParams }: { searchParams: SP }) {
           <EmptyState icon={AlertTriangle} title="Something went wrong" description={error} />
         ) : (
           <>
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-sm text-muted">
-                <span className="font-display text-2xl font-extrabold text-ink tabular-nums">{results.length}</span>{" "}
+                <span className="time text-ink">{results.length}</span>{" "}
                 {results.length === 1 ? "friend matches" : "friends match"}
                 {summary && <span className="ml-1">· {summary}</span>}
               </p>
@@ -100,18 +99,17 @@ export default async function FindPage({ searchParams }: { searchParams: SP }) {
               <EmptyState
                 icon={SearchX}
                 title="No matching friends"
-                description="Try removing a filter or picking a different bus time. Maybe you'll be the first on that ride!"
+                description="Remove a filter or pick another bus time"
               />
             ) : (
-              <div className="grid gap-5 sm:grid-cols-2">
-                {results.map((f, i) => (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {results.map((f) => (
                   <FriendCard
                     key={f.id}
                     friend={f}
                     today={today}
-                    index={i}
                     isMe={f.id === user?.id}
-                    matchNote={scheduleFiltered ? "Showing only the days that match your filters." : undefined}
+                    matchNote={scheduleFiltered ? "Only the days that match your filters" : undefined}
                   />
                 ))}
               </div>

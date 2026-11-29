@@ -3,27 +3,26 @@ import { Loader2 } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "lime" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "onPhoto";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 select-none " +
-  "active:scale-[0.97] disabled:opacity-60 disabled:pointer-events-none whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-[10px] font-medium select-none whitespace-nowrap " +
+  "transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98] " +
+  "disabled:opacity-60 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-brand text-white shadow-[0_8px_20px_-8px_rgb(20_125_80/0.6)] hover:bg-brand-strong hover:-translate-y-0.5 dark:text-[#06240f]",
-  lime: "bg-lime text-navy shadow-[0_8px_20px_-8px_rgb(140_190_40/0.7)] hover:brightness-95 hover:-translate-y-0.5",
-  secondary:
-    "bg-surface text-ink border border-line hover:border-brand/40 hover:bg-brand-soft hover:-translate-y-0.5",
+  primary: "bg-brand text-brand-ink hover:bg-brand-strong",
+  secondary: "bg-surface text-ink border border-line-strong hover:bg-surface-2",
   ghost: "text-ink-soft hover:bg-surface-2 hover:text-ink",
-  danger: "bg-[#c0392b] text-white hover:bg-[#a93226]",
+  danger: "bg-danger text-white hover:opacity-90",
+  onPhoto: "bg-white/10 text-white border border-white/25 hover:bg-white/20",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-sm",
-  lg: "h-13 px-7 text-base",
+  sm: "h-9 px-3 text-sm",
+  md: "h-10 px-4 text-sm",
+  lg: "h-12 px-5 text-[15px]",
 };
 
 type Common = { variant?: Variant; size?: Size; className?: string; children: ReactNode };
@@ -43,7 +42,7 @@ export function Button({
       aria-busy={loading || undefined}
       {...props}
     >
-      {loading && <Loader2 className="size-4 animate-spin" aria-hidden />}
+      {loading && <Loader2 className="size-4 animate-spin" strokeWidth={1.5} aria-hidden />}
       {children}
     </button>
   );

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { CheckCircle2, RotateCcw, Save, Trash2 } from "lucide-react";
+import { RotateCcw, Trash2 } from "lucide-react";
 import { deleteMyProfile, saveMySchedule } from "@/app/actions/schedule";
 import { DAYS } from "@/lib/constants";
 import type { Department, Friend } from "@/lib/types";
@@ -58,18 +58,15 @@ export function ScheduleEditor({
       startSaving(async () => {
         const result = await saveMySchedule(values);
         if (result.ok) {
-          toast.success(isUpdate ? "Schedule updated!" : "Welcome aboard! Schedule saved.", {
-            description: result.message,
-            icon: <CheckCircle2 className="size-5 text-brand" />,
-          });
+          toast.success(isUpdate ? "Schedule updated" : "Schedule saved", { description: result.message });
           router.refresh();
           form.reset(values, { keepValues: true });
         } else {
-          toast.error("Couldn't save", { description: result.error });
+          toast.error("Could not save", { description: result.error });
         }
       });
     },
-    () => toast.error("Almost there", { description: "Please fix the highlighted fields." }),
+    () => toast.error("Check the highlighted fields"),
   );
 
   function clearWeek() {
@@ -79,7 +76,7 @@ export function ScheduleEditor({
       form.setValue(`days.${i}.returning`, "", { shouldDirty: true });
     });
     setDialog(null);
-    toast("Week cleared", { description: "Turn on your class days, then save." });
+    toast("Week cleared", { description: "Switch on your class days, then save" });
   }
 
   function removeMe() {
@@ -91,7 +88,7 @@ export function ScheduleEditor({
         form.reset(toFormValues(null));
         router.refresh();
       } else {
-        toast.error("Couldn't remove", { description: result.error });
+        toast.error("Could not remove", { description: result.error });
       }
     });
   }
@@ -100,28 +97,27 @@ export function ScheduleEditor({
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={onSubmit} noValidate className="space-y-6">
+      <form onSubmit={onSubmit} noValidate className="space-y-4">
         <ProfileForm departments={departments} />
         <WeeklyScheduleForm today={today} />
 
         {/* Sticky action bar */}
-        <div className="sticky bottom-24 z-30 md:bottom-4">
-          <div className="flex flex-col gap-3 rounded-3xl border border-line bg-surface/90 p-3 shadow-lift backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:p-4">
-            <p className="px-2 text-sm text-muted">
+        <div className="sticky bottom-16 z-30 md:bottom-4">
+          <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3 shadow-float sm:flex-row sm:items-center sm:justify-between">
+            <p className="px-1 text-sm text-muted">
               {dirty ? (
-                <span className="font-semibold text-ink">You have unsaved changes</span>
+                <span className="text-ink">Unsaved changes</span>
               ) : isUpdate ? (
-                "Everything is saved."
+                "All changes saved"
               ) : (
-                "Fill in your details, then save."
+                "Fill in your details, then save"
               )}
             </p>
             <div className="flex gap-2">
               <Button type="button" variant="ghost" onClick={() => setDialog("reset")}>
-                <RotateCcw className="size-4" aria-hidden /> Clear week
+                <RotateCcw className="size-4" strokeWidth={1.5} aria-hidden /> Clear week
               </Button>
               <Button type="submit" loading={saving} className="flex-1 sm:flex-none">
-                {!saving && <Save className="size-4" aria-hidden />}
                 {isUpdate ? "Update My Schedule" : "Save My Schedule"}
               </Button>
             </div>
@@ -130,13 +126,13 @@ export function ScheduleEditor({
       </form>
 
       {isUpdate && (
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 rounded-3xl border border-dashed border-line p-5 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
           <div>
-            <p className="font-semibold text-ink">Leaving the crew?</p>
-            <p className="text-sm text-muted">Removes your profile and all your class days from DIU WAY.</p>
+            <p className="font-medium text-ink">Leave the crew</p>
+            <p className="text-sm text-ink-soft">Removes your profile and all your class days from DIU WAY</p>
           </div>
           <Button variant="secondary" onClick={() => setDialog("delete")}>
-            <Trash2 className="size-4" aria-hidden /> Remove me
+            <Trash2 className="size-4" strokeWidth={1.5} aria-hidden /> Remove me
           </Button>
         </div>
       )}
@@ -144,7 +140,7 @@ export function ScheduleEditor({
       <ConfirmationDialog
         open={dialog === "reset"}
         title="Clear your whole week?"
-        description="All six days will be switched off in the form. Nothing changes until you press save."
+        description="All six days are switched off in the form. Nothing changes until you save"
         confirmLabel="Clear week"
         onConfirm={clearWeek}
         onCancel={() => setDialog(null)}
@@ -152,7 +148,7 @@ export function ScheduleEditor({
       <ConfirmationDialog
         open={dialog === "delete"}
         title="Remove yourself from DIU WAY?"
-        description="Your profile and weekly schedule will be deleted for everyone. You can add them again any time."
+        description="Your profile and weekly schedule are deleted for everyone. You can add them again any time"
         confirmLabel="Yes, remove me"
         destructive
         loading={deleting}

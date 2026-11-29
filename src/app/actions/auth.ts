@@ -21,11 +21,11 @@ function safeNext(next: unknown, fallback = "/today") {
 }
 
 function authError(message: string) {
-  if (/invalid login/i.test(message)) return "Wrong email or password.";
-  if (/email not confirmed/i.test(message)) return "Please confirm your email first — check your inbox.";
-  if (/already registered/i.test(message)) return "That email already has an account. Sign in instead.";
+  if (/invalid login/i.test(message)) return "Wrong email or password";
+  if (/email not confirmed/i.test(message)) return "Please confirm your email first — check your inbox";
+  if (/already registered/i.test(message)) return "That email already has an account. Sign in instead";
   if (/rate limit|security purposes/i.test(message))
-    return "Too many emails sent. Supabase's free mailer allows only a few per hour — please wait and try again.";
+    return "Too many emails sent. Supabase's free mailer allows only a few per hour — please wait and try again";
   return message;
 }
 
@@ -45,7 +45,7 @@ export async function signInWithPassword(
 ): Promise<ActionResult> {
   const e = emailSchema.safeParse(email);
   if (!e.success) return { ok: false, error: e.error.issues[0].message };
-  if (!password) return { ok: false, error: "Enter your password." };
+  if (!password) return { ok: false, error: "Enter your password" };
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email: e.data, password });
@@ -75,7 +75,7 @@ export async function signUpWithPassword(email: string, password: string): Promi
     return {
       ok: false,
       error:
-        "This email is already registered. Sign in with your password, or use “Magic link” if you forgot it.",
+        "This email is already registered. Sign in with your password, or use “Magic link” if you forgot it",
     };
   }
 
@@ -102,7 +102,7 @@ export async function resendConfirmation(email: string): Promise<ActionResult> {
     options: { emailRedirectTo: `${await siteOrigin()}/auth/callback` },
   });
   if (error) return { ok: false, error: authError(error.message) };
-  return { ok: true, message: "Sent again. It can take a minute — check Spam too." };
+  return { ok: true, message: "Sent again. It can take a minute — check Spam too" };
 }
 
 export async function sendMagicLink(email: string, next?: string): Promise<ActionResult> {
@@ -117,7 +117,7 @@ export async function sendMagicLink(email: string, next?: string): Promise<Actio
     },
   });
   if (error) return { ok: false, error: authError(error.message) };
-  return { ok: true, message: "Magic link sent! Open it on this device to sign in." };
+  return { ok: true, message: "Magic link sent. Open it on this device to sign in" };
 }
 
 export async function signOut() {

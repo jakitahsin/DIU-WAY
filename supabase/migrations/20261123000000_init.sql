@@ -339,3 +339,28 @@ $$;
 
 revoke all on function public.get_commute_stats(text) from public;
 grant execute on function public.get_commute_stats(text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- RPC: riders per bus slot for one day — counts only, no names.
+-- Powers the "Today's departures" board for visitors too.
+-- ---------------------------------------------------------------------
+create or replace function public.get_day_board(p_day text)
+returns table (kind text, slot text, riders bigint)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select 'going', going_time, count(*)
+  from public.weekly_schedules
+  where day_of_week = p_day and going_time is not null
+  group by going_time
+  union all
+  select 'returning', returning_time, count(*)
+  from public.weekly_schedules
+  where day_of_week = p_day and returning_time is not null
+  group by returning_time;
+$$;
+
+revoke all on function public.get_day_board(text) from public;
+grant execute on function public.get_day_board(text) to anon, authenticated;

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, GraduationCap } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useId } from "react";
 import type { Department } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -25,12 +25,11 @@ export function DepartmentFilter({
       <label htmlFor={id} className="sr-only">
         Department
       </label>
-      <GraduationCap className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 w-full appearance-none rounded-2xl border border-line bg-surface pl-12 pr-10 text-sm font-medium text-ink shadow-card outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15"
+        className="h-10 w-full appearance-none rounded-[10px] border border-line-strong bg-surface pl-3 pr-9 text-sm text-ink outline-none transition-colors duration-150 focus:border-brand"
       >
         <option value="">All departments</option>
         <optgroup label="DIU departments">
@@ -51,7 +50,7 @@ export function DepartmentFilter({
           </optgroup>
         )}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" strokeWidth={1.5} aria-hidden />
     </div>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Button } from "./ui/Button";
 
@@ -47,36 +46,22 @@ export function ConfirmationDialog({
       onClick={(e) => {
         if (e.target === ref.current) onCancel();
       }}
-      className="m-auto w-[min(92vw,420px)] rounded-3xl border border-line bg-surface p-0 text-ink shadow-lift backdrop:bg-navy/50 backdrop:backdrop-blur-sm open:animate-rise"
+      className="m-auto w-[min(92vw,400px)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-float backdrop:bg-navy/40 open:animate-pop"
       aria-labelledby="confirm-title"
       aria-describedby="confirm-desc"
     >
       <div className="p-6">
-        <div
-          className={
-            destructive
-              ? "mb-4 grid size-12 place-items-center rounded-2xl bg-[#fdecea] text-[#c0392b]"
-              : "mb-4 grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand"
-          }
-        >
-          <AlertTriangle className="size-6" aria-hidden />
-        </div>
-        <h2 id="confirm-title" className="font-display text-xl font-bold">
+        <h2 id="confirm-title" className="font-display text-lg font-semibold">
           {title}
         </h2>
-        <p id="confirm-desc" className="mt-2 text-sm text-muted">
+        <p id="confirm-desc" className="mt-2 text-sm text-ink-soft">
           {description}
         </p>
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={onCancel} type="button" autoFocus>
             {cancelLabel}
           </Button>
-          <Button
-            variant={destructive ? "danger" : "primary"}
-            onClick={onConfirm}
-            loading={loading}
-            type="button"
-          >
+          <Button variant={destructive ? "danger" : "primary"} onClick={onConfirm} loading={loading} type="button">
             {confirmLabel}
           </Button>
         </div>

@@ -1,61 +1,46 @@
-import { Clock, Home, School, Users } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { formatTime } from "@/lib/constants";
 import type { CommuteStats } from "@/lib/types";
-import { cn } from "@/lib/cn";
 
-type Stat = { label: string; value: string; hint: string; icon: LucideIcon; tone: string };
-
+/** Four figures in one strip, separated by hairlines. */
 export function StatsGrid({ stats, isFriday }: { stats: CommuteStats | null; isFriday: boolean }) {
-  const items: Stat[] = [
-    {
-      label: "Friends registered",
-      value: stats ? String(stats.total_friends) : "—",
-      hint: "in the DIU WAY crew",
-      icon: Users,
-      tone: "bg-navy text-lime dark:bg-lime dark:text-navy",
-    },
+  const items = [
+    { label: "Friends registered", value: stats ? String(stats.total_friends) : "—", hint: "in the crew" },
     {
       label: "Going today",
       value: stats ? String(stats.going_today) : "—",
-      hint: isFriday ? "Friday is off" : "heading to campus",
-      icon: School,
-      tone: "bg-going-bg text-going-fg",
+      hint: isFriday ? "Friday, no classes" : "riding to campus",
     },
     {
       label: "Returning today",
       value: stats ? String(stats.returning_today) : "—",
-      hint: isFriday ? "Friday is off" : "riding back home",
-      icon: Home,
-      tone: "bg-return-bg text-return-fg",
+      hint: isFriday ? "Friday, no classes" : "riding back home",
     },
     {
-      label: "Popular departure",
+      label: "Most taken bus",
       value: stats?.popular_going ? formatTime(stats.popular_going) : "—",
-      hint: stats?.popular_going ? `${stats.popular_going_count} riding together` : "no rides yet today",
-      icon: Clock,
-      tone: "bg-lime text-navy",
+      hint: stats?.popular_going
+        ? `${stats.popular_going_count} ${stats.popular_going_count === 1 ? "friend" : "friends"} to campus`
+        : "no rides posted yet",
     },
   ];
 
   return (
-    <div id="stats" className="grid scroll-mt-24 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-4">
       {items.map((s, i) => (
         <div
           key={s.label}
-          className="group rounded-3xl border border-line bg-surface p-4 shadow-card transition-all duration-300 animate-rise hover:-translate-y-1 hover:shadow-lift sm:p-6"
-          style={{ animationDelay: `${i * 70}ms` }}
+          className={[
+            "px-5 py-5 sm:px-6",
+            i % 2 === 1 ? "border-l border-line" : "",
+            i >= 2 ? "border-t border-line lg:border-t-0" : "",
+            i === 2 ? "lg:border-l" : "",
+          ].join(" ")}
         >
-          <div className={cn("grid size-10 place-items-center rounded-2xl transition-transform group-hover:scale-110", s.tone)}>
-            <s.icon className="size-5" aria-hidden />
-          </div>
-          <p className="mt-4 font-display text-3xl font-extrabold tabular-nums tracking-tight text-ink sm:text-4xl">
-            {s.value}
-          </p>
-          <p className="mt-1 text-sm font-semibold text-ink-soft">{s.label}</p>
-          <p className="text-xs text-muted">{s.hint}</p>
+          <dt className="text-[13px] text-ink-soft">{s.label}</dt>
+          <dd className="mt-2 font-display text-[30px] font-medium leading-none tabular-nums text-ink">{s.value}</dd>
+          <dd className="mt-2 text-[13px] text-muted">{s.hint}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }

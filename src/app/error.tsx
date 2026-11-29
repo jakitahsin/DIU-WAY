@@ -11,14 +11,14 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error]);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-2xl px-4 py-16 sm:px-8">
       <EmptyState
         icon={AlertTriangle}
-        title="Something went off-route"
-        description="We couldn't load this page. Check your connection — if the problem continues, the database may not be set up yet."
+        title="This page did not load"
+        description="Check your connection and try again. If it keeps happening, the database may need attention"
         action={
           <Button onClick={reset}>
-            <RotateCcw className="size-4" aria-hidden /> Try again
+            <RotateCcw className="size-4" strokeWidth={1.5} aria-hidden /> Try again
           </Button>
         }
       />
